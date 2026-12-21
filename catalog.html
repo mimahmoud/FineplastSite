@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalog | FINEPLAST</title>
+  <meta name="description" content="FINEPLAST product catalog: HDPE jerrycans, pharmaceutical bottles, food jars, household bottles, caps &amp; closures and engineering plastic components.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="catalog">
+  <header id="site-header" class="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span>Product Catalog</nav>
+      <h1>Product Catalog</h1>
+      <p>Containers, closures and engineered plastic parts for pharmaceutical, food, household and industrial applications.</p>
+      <a href="catalog-print.html" target="_blank" class="btn btn-accent"><i class="fas fa-file-pdf"></i> Download PDF Catalog</a>
+    </div>
+  </section>
+
+  <section class="section catalog">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div id="catalog-filters" class="filters"></div>
+        <div class="search-box"><i class="fas fa-magnifying-glass"></i><input id="catalog-search" type="search" placeholder="Search products…" aria-label="Search products"></div>
+      </div>
+      <p id="catalog-count" class="catalog-count"></p>
+      <div id="catalog-grid" class="products-grid"></div>
+
+      <div class="custom-cta">
+        <div>
+          <h3>Need a custom product?</h3>
+          <p>From product design and mould making to mass production, our engineering team develops custom containers and components to your specification.</p>
+        </div>
+        <a href="index.html#contact" class="btn btn-accent">Discuss your project</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="js/products-data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
