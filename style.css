@@ -352,16 +352,17 @@ html[dir="rtl"] .product-card:hover .pc-link i { transform: translateX(-4px); }
 .toc-about p { font-size: 10.5pt; color: var(--muted); }
 
 .ps-body { display: grid; grid-template-columns: 88mm 1fr; gap: 9mm; align-items: start; }
-.ps-image { position: relative; border: 1px solid var(--line); border-radius: 4mm; height: 140mm; }
+.product-sheet { font-size: 11pt; }
+.ps-image { position: relative; border: 1px solid var(--line); border-radius: 4mm; height: 36em; }
 .ps-image img { position: absolute; inset: 5mm; width: calc(100% - 10mm); height: calc(100% - 10mm); object-fit: contain; }
-.ps-info h2 { font-size: 24pt; margin-bottom: 4mm; line-height: 1.15; }
-.ps-desc { font-size: 11pt; color: var(--muted); margin-bottom: 5mm; }
-.ps-info h3, .ps-lists h3 { font-size: 13pt; margin-bottom: 3mm; color: var(--navy); }
-.product-sheet .spec-table { font-size: 10.5pt; }
+.ps-info h2 { font-size: 2.18em; margin-bottom: 4mm; line-height: 1.15; }
+.ps-desc { font-size: 1em; color: var(--muted); margin-bottom: 5mm; }
+.ps-info h3, .ps-lists h3 { font-size: 1.18em; margin-bottom: 3mm; color: var(--navy); }
+.product-sheet .spec-table { font-size: .955em; }
 .product-sheet .spec-table th, .product-sheet .spec-table td { padding: 2.8mm 3.5mm; }
-.ps-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 12mm; }
+.ps-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 2.8em; }
 .ps-lists > div { background: var(--bg-alt); border-radius: 4mm; padding: 7mm 8mm; }
-.ps-lists .check-list li { font-size: 11.5pt; padding: 1.8mm 0; }
+.ps-lists .check-list li { font-size: 1.045em; padding: 1.8mm 0; }
 
 .back-cover { justify-content: center; align-items: center; text-align: center; background: var(--bg-alt); }
 .bc-logo { height: 24mm; width: auto; margin-bottom: 14mm; }

@@ -437,6 +437,23 @@
         '<p class="bc-custom"><strong>' + esc(T.customTitle) + "</strong><br>" + esc(T.customText) + "</p>" +
       "</section>";
     $("#print-btn").addEventListener("click", function () { window.print(); });
+
+    // Shrink the text of any product page whose content is too long for one A4 sheet,
+    // so nothing is cut off when saving as PDF (long descriptions / many specs).
+    function fitSheets() {
+      $all(".product-sheet", el).forEach(function (sheet) {
+        var size = 11;
+        sheet.style.fontSize = size + "pt";
+        while (sheet.scrollHeight > sheet.clientHeight + 1 && size > 7) {
+          size -= 0.25;
+          sheet.style.fontSize = size + "pt";
+        }
+      });
+    }
+    fitSheets();
+    window.addEventListener("load", fitSheets);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSheets);
+    window.addEventListener("beforeprint", fitSheets);
   }
 
   /* ---------- reveal on scroll ---------- */
