@@ -12,9 +12,9 @@
     email: "sales@fineplastsa.com",
     phone: "+966126141542",
     phoneDisplay: "012 614 1542",
-    mobile: "+966595371729",
-    mobileDisplay: "059 537 1729",
-    whatsapp: "966595371729",
+    mobile: "+966551051603",
+    mobileDisplay: "055 105 1603",
+    whatsapp: "966551051603",
     linkedin: "", // e.g. "https://www.linkedin.com/company/fineplast" (leave empty to hide)
     cr: "",  // Commercial Registration number (leave empty to hide)
     vat: ""  // VAT number (leave empty to hide)
