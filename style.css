@@ -73,7 +73,7 @@ html[lang="en"] .lang-switch { font-family: "Cairo", Tahoma, sans-serif; }
 .menu-toggle { display: none; background: none; border: 0; font-size: 1.5rem; color: var(--navy); cursor: pointer; width: 40px; height: 40px; }
 
 /* ---------- hero ---------- */
-.hero { padding: calc(var(--header-h) + 70px) 0 90px; background: radial-gradient(circle at 85% 20%, rgba(21,147,214,.35), transparent 45%), linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; position: relative; overflow: hidden; }
+.hero { padding: calc(var(--header-h) + 40px) 0 80px; background: radial-gradient(circle at 85% 20%, rgba(21,147,214,.35), transparent 45%), linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; position: relative; overflow: hidden; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 70px; background: linear-gradient(to top, rgba(0,0,0,.12), transparent); pointer-events: none; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
 .eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
@@ -158,9 +158,10 @@ html[dir="rtl"] .product-card:hover .pc-link i { transform: translateX(-4px); }
 .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .cert-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); padding: 32px 28px; text-align: center; transition: background .3s; }
 .cert-card:hover { background: rgba(255,255,255,.1); }
-.cert-card i { font-size: 2rem; color: var(--orange); margin-bottom: 16px; }
+.cert-card > i { font-size: 2rem; color: var(--orange); margin-bottom: 16px; }
 .cert-card h3 { color: #fff; margin-bottom: 10px; }
 .cert-card p { color: rgba(255,255,255,.75); font-size: .93rem; }
+.cert-card { display: flex; flex-direction: column; align-items: center; }
 .pharma-note { display: flex; gap: 20px; align-items: flex-start; margin: 40px auto 0; max-width: 860px; background: #fff; color: var(--text); border-radius: var(--radius); padding: 26px 28px; }
 .pharma-note > i { font-size: 1.8rem; color: var(--blue); }
 .pharma-note p { color: var(--muted); }
@@ -303,7 +304,7 @@ html[dir="rtl"] .product-card:hover .pc-link i { transform: translateX(-4px); }
   .brand img { height: 36px; }
   .hide-mobile { display: none; }
   .section { padding: 64px 0; }
-  .hero { padding: calc(var(--header-h) + 44px) 0 70px; }
+  .hero { padding: calc(var(--header-h) + 26px) 0 60px; }
   .hero-stats { grid-template-columns: 1fr 1fr; }
   .cat-tiles { grid-template-columns: 1fr 1fr; }
   .industries { grid-template-columns: 1fr 1fr; }
@@ -387,3 +388,4 @@ html[dir="rtl"] .product-card:hover .pc-link i { transform: translateX(-4px); }
   .filters { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; scrollbar-width: thin; }
   .filters button { flex-shrink: 0; }
 }
+.form-status.error { background: #fef2f2; color: #b42318; }

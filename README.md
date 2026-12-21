@@ -50,7 +50,24 @@ Open `catalog-print.html` (or `ar/catalog-print.html`) and press **Print / Save 
 Phone, WhatsApp, email, LinkedIn, CR and VAT numbers are set once at the top of `js/site.js`
 (`COMPANY`). Empty values are hidden automatically.
 
-## Contact form
+## Contact form (Formspree)
 
-The form opens the visitor's email app with a pre-filled message to `sales@fineplastsa.com`
-and offers WhatsApp as an alternative, so it works on any static host without a backend.
+While `formEndpoint` in `js/site.js` is empty, the form opens the visitor's email app with a
+pre-filled message to `sales@fineplastsa.com` and offers WhatsApp.
+
+To receive inquiries directly by email without the visitor's email app:
+1. Create a free account at https://formspree.io with `sales@fineplastsa.com` and verify the email.
+2. Click **+ New Form**, name it "Fineplast website", and copy the endpoint, e.g. `https://formspree.io/f/abcdwxyz`.
+3. Paste it in `js/site.js` → `COMPANY.formEndpoint: "https://formspree.io/f/abcdwxyz"`.
+4. Publish the site, send a test inquiry, and confirm it in your inbox (first time Formspree asks you to confirm).
+5. Optional (Formspree settings): add the site domain under *Restrict to domain*, enable reCAPTCHA / spam filtering.
+
+## Certificates
+
+The Quality section names the certifications held (ISO 9001, FSSC 22000, ISO 45001) with a short description only.
+Certificate numbers, issuers and copies are deliberately not published; customers can request them.
+
+## Updating the live site cache
+
+CSS/JS links end with `?v=YYYYMMDDx`. After changing `style.css` or a file in `js/`, bump that value in all
+HTML pages so visitors get the new version instead of a cached copy.

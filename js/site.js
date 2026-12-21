@@ -16,8 +16,12 @@
     mobileDisplay: "055 105 1603",
     whatsapp: "966551051603",
     linkedin: "", // e.g. "https://www.linkedin.com/company/fineplast" (leave empty to hide)
-    cr: "",  // Commercial Registration number (leave empty to hide)
-    vat: ""  // VAT number (leave empty to hide)
+    cr: "4030197243",       // Commercial Registration number (leave empty to hide)
+    unified: "7011532582",  // Unified national number (leave empty to hide)
+    vat: "",  // VAT number (leave empty to hide)
+    // Contact form: paste your Formspree endpoint here, e.g. "https://formspree.io/f/abcdwxyz".
+    // While empty, the form opens the visitor's email app instead.
+    formEndpoint: ""
   };
 
   var html = document.documentElement;
@@ -40,8 +44,9 @@
       download: "Download PDF Catalog", printNow: "Print / Save as PDF",
       quickLinks: "Quick Links", productsH: "Products", contactH: "Contact",
       footerAbout: "Established in 2009, FINEPLAST manufactures pharmaceutical, food-grade and industrial plastic packaging and components from a 15,000 m² facility in Jeddah's Third Industrial City.",
-      rights: "All rights reserved.", cr: "CR No.", vat: "VAT No.",
+      rights: "All rights reserved.", cr: "CR No.", unified: "Unified No.", vat: "VAT No.",
       address: "6546 – Third Industrial City, Unit 63, Jeddah 22772 – 3267, Kingdom of Saudi Arabia",
+      formSending: "Sending…", formSent: "Thank you! Your inquiry has been sent. Our sales team will contact you soon.", formError: "Sorry, the message could not be sent. Please email us or use WhatsApp.",
       formOk: "Your email app has opened with your request. Please press Send to deliver it. You can also reach us on WhatsApp.",
       waMsg: "Hello Fineplast, I would like a quotation for: ",
       inquiryProduct: "I am interested in: ",
@@ -63,8 +68,9 @@
       download: "تحميل الكتالوج PDF", printNow: "طباعة / حفظ PDF",
       quickLinks: "روابط سريعة", productsH: "المنتجات", contactH: "تواصل معنا",
       footerAbout: "تأسست فاينبلاست عام 2009، وتصنّع العبوات والمكونات البلاستيكية الدوائية والغذائية والصناعية في مصنع بمساحة 15,000 م² بالمدينة الصناعية الثالثة في جدة.",
-      rights: "جميع الحقوق محفوظة.", cr: "السجل التجاري", vat: "الرقم الضريبي",
+      rights: "جميع الحقوق محفوظة.", cr: "السجل التجاري", unified: "الرقم الموحد", vat: "الرقم الضريبي",
       address: "6546 – المدينة الصناعية الثالثة، وحدة 63، جدة 22772 – 3267، المملكة العربية السعودية",
+      formSending: "جارٍ الإرسال…", formSent: "شكرًا لك! تم إرسال طلبك وسيتواصل معك فريق المبيعات قريبًا.", formError: "عذرًا، تعذّر إرسال الرسالة. راسلنا على البريد أو واتساب.",
       formOk: "تم فتح برنامج البريد برسالتك، اضغط إرسال لإتمام الطلب. ويمكنك التواصل معنا أيضًا عبر واتساب.",
       waMsg: "مرحبًا فاينبلاست، أرغب في عرض سعر لـ: ",
       inquiryProduct: "أنا مهتم بـ: ",
@@ -144,6 +150,7 @@
     }).join("");
     var legal = [];
     if (COMPANY.cr) legal.push(T.cr + ": " + esc(COMPANY.cr));
+    if (COMPANY.unified) legal.push(T.unified + ": " + esc(COMPANY.unified));
     if (COMPANY.vat) legal.push(T.vat + ": " + esc(COMPANY.vat));
     el.innerHTML =
       '<div class="container">' +
@@ -169,7 +176,7 @@
             '<li><i class="fas fa-envelope"></i><a href="mailto:' + COMPANY.email + '">' + COMPANY.email + "</a></li>" +
           "</ul></div>" +
         "</div>" +
-        '<div class="footer-bottom"><p>&copy; ' + new Date().getFullYear() + " " + esc(T.company + " " + T.companySub) + ". " + esc(T.rights) + "</p>" +
+        '<div class="footer-bottom"><p>&copy; ' + new Date().getFullYear() + " " + esc((T.company + " " + T.companySub).replace(/\.$/, "")) + ". " + esc(T.rights) + "</p>" +
           (legal.length ? "<p>" + legal.join(" &nbsp;|&nbsp; ") + "</p>" : "") +
         "</div>" +
       "</div>";
@@ -259,12 +266,41 @@
         get("message")
       ];
       var subject = (LANG === "ar" ? "طلب من الموقع - " : "Website inquiry - ") + (selText("type") || "") + " - " + get("company");
-      window.location.href = "mailto:" + COMPANY.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
       var status = $("#form-status");
-      if (status) {
-        status.innerHTML = esc(T.formOk) + ' <a href="' + waLink(lines.join("\n")) + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> ' + esc(T.whatsapp) + "</a>";
+      var btn = form.querySelector('button[type="submit"]');
+      function show(html, ok) {
+        if (!status) return;
+        status.innerHTML = html;
         status.classList.add("show");
+        status.classList.toggle("error", !ok);
       }
+      var waHtml = ' <a href="' + waLink(lines.join("\n")) + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> ' + esc(T.whatsapp) + "</a>";
+
+      // 1) Formspree (or any form backend) when configured
+      if (COMPANY.formEndpoint) {
+        var data = {
+          _subject: subject,
+          _replyto: get("email"),
+          company: get("company"), name: get("name"), email: get("email"), phone: get("phone"),
+          inquiry_type: selText("type"), industry: selText("industry"), product: get("product"),
+          message: get("message"), language: LANG, page: location.href
+        };
+        if (btn) btn.disabled = true;
+        show(esc(T.formSending), true);
+        fetch(COMPANY.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            show(esc(T.formSent), true);
+            form.reset();
+          })
+          .catch(function () { show(esc(T.formError) + waHtml, false); })
+          .then(function () { if (btn) btn.disabled = false; });
+        return;
+      }
+
+      // 2) Fallback: open the visitor's email app
+      window.location.href = "mailto:" + COMPANY.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+      show(esc(T.formOk) + waHtml, true);
     });
   }
 
