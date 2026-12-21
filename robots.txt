@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mimahmoud.github.io/FineplastSite/sitemap.xml
+Sitemap: https://www.fineplastsa.com/sitemap.xml
