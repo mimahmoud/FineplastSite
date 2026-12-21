@@ -15,7 +15,7 @@
     mobile: "+966551051603",
     mobileDisplay: "055 105 1603",
     whatsapp: "966551051603",
-    linkedin: "", // e.g. "https://www.linkedin.com/company/fineplast" (leave empty to hide)
+    linkedin: "https://www.linkedin.com/company/fineplastsa/", // e.g. "https://www.linkedin.com/company/fineplast" (leave empty to hide)
     cr: "4030197243",       // Commercial Registration number (leave empty to hide)
     unified: "7011532582",  // Unified national number (leave empty to hide)
     vat: "",  // VAT number (leave empty to hide)
