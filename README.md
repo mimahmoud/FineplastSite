@@ -71,3 +71,10 @@ Certificate numbers, issuers and copies are deliberately not published; customer
 
 CSS/JS links end with `?v=YYYYMMDDx`. After changing `style.css` or a file in `js/`, bump that value in all
 HTML pages so visitors get the new version instead of a cached copy.
+
+## Search engines (sitemap / robots)
+
+`sitemap.xml` lists every EN/AR page and product page; `robots.txt` points to it.
+Both use the base URL `https://mimahmoud.github.io/FineplastSite/`. When the site moves to its own
+domain (e.g. `https://www.fineplastsa.com/`), replace that base URL in both files and in Google Search Console.
+When a product is added to `js/products-data.js`, add its two `product.html?id=...` entries to `sitemap.xml`.
