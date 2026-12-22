@@ -12,9 +12,9 @@
     email: "sales@fineplastsa.com",
     phone: "+966126141542",
     phoneDisplay: "012 614 1542",
-    mobile: "+966551051603",
-    mobileDisplay: "055 105 1603",
-    whatsapp: "966551051603",
+    mobile: "+966503775080",
+    mobileDisplay: "050 377 5080",
+    whatsapp: "966503775080",
     linkedin: "https://www.linkedin.com/company/fineplastsa/", // e.g. "https://www.linkedin.com/company/fineplast" (leave empty to hide)
     cr: "4030197243",       // Commercial Registration number (leave empty to hide)
     unified: "7011532582",  // Unified national number (leave empty to hide)
