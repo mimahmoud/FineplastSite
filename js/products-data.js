@@ -13,7 +13,9 @@
       paste it at the end of the list, and change the values.
    3. "id" must be unique, lowercase, no spaces (it becomes the page link).
    4. "category" must be one of the ids in FP_CATEGORIES below.
-   5. Save the file and refresh the website. Done.
+   5. Save the file and refresh the website.
+   6. Run  node tools/build-product-pages.js  to create the product's own
+      page (products/<id>.html, EN + AR) and update sitemap.xml.
 
    Tip: any spec you do not know yet can be removed from "specs";
    the row will simply not appear.
