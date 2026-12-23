@@ -113,10 +113,13 @@
   function catName(id) { var c = cat(id); return c ? c[LANG] : ""; }
   function countLabel(n) { return n + " " + (n === 1 ? T.count1 : T.count); }
   function txt(p) { return p[LANG] || p.en; }
-  function productUrl(p) { return "product.html?id=" + encodeURIComponent(p.id); }
+  // Each product has its own static page (products/<id>.html), built by tools/build-product-pages.js.
+  function productUrl(p) { return "products/" + encodeURIComponent(p.id) + ".html"; }
   function param(name) { var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(location.search); return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : ""; }
   function waLink(message) { return "https://wa.me/" + COMPANY.whatsapp + (message ? "?text=" + encodeURIComponent(message) : ""); }
   function otherLangUrl() {
+    var alt = document.body.getAttribute("data-alt"); // set on the static product pages
+    if (alt) return alt;
     var file = location.pathname.split("/").pop() || "index.html";
     return (LANG === "ar" ? "../" : "ar/") + file + location.search + location.hash;
   }
@@ -389,16 +392,21 @@
   function renderProduct() {
     var el = $("#product-detail");
     if (!el) return;
-    var id = param("id"), p = null;
+    var fixedId = document.body.getAttribute("data-product");
+    var id = fixedId || param("id"), p = null;
     for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) p = PRODUCTS[i];
+    // Old links (product.html?id=...) move to the product's own page.
+    if (p && !fixedId && !param("static")) { location.replace(productUrl(p) + location.hash); return; }
     if (!p) {
       el.innerHTML = '<div class="container"><p class="no-results">' + esc(T.notFound) + ' <a href="catalog.html">' + esc(T.back) + "</a></p></div>";
       return;
     }
     var t = txt(p);
-    document.title = t.name + " | Fineplast";
-    var meta = $('meta[name="description"]');
-    if (meta) meta.setAttribute("content", t.short);
+    if (!fixedId) { // static pages already carry their own title and description
+      document.title = t.name + " | Fineplast";
+      var meta = $('meta[name="description"]');
+      if (meta) meta.setAttribute("content", t.short);
+    }
     var images = [p.image].concat(p.gallery || []);
     var thumbs = images.length > 1 ? '<div class="thumbs">' + images.map(function (src, i) {
       return '<button class="' + (i === 0 ? "active" : "") + '" data-src="' + esc(img(src)) + '"><img src="' + esc(img(src)) + '" alt=""></button>';

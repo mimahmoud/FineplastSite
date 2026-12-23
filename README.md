@@ -78,3 +78,14 @@ HTML pages so visitors get the new version instead of a cached copy.
 Both use the base URL `https://www.fineplastsa.com/` (the `CNAME` file sets that custom domain for GitHub Pages).
 If the domain changes, update `CNAME`, both files and Google Search Console.
 When a product is added to `js/products-data.js`, add its two `product.html?id=...` entries to `sitemap.xml`.
+
+## Product pages (SEO)
+
+Every product has its own page: `products/<id>.html` (English) and `ar/products/<id>.html` (Arabic),
+each with its own title, description, canonical/hreflang links and breadcrumb data for Google.
+Old links `product.html?id=<id>` forward automatically to the new page.
+After adding, renaming or removing a product in `js/products-data.js`, run:
+
+    node tools/build-product-pages.js
+
+This rebuilds all product pages and `sitemap.xml` (Playwright, if installed, also pre-renders the content).
