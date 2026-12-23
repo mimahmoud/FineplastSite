@@ -21,7 +21,7 @@
     vat: "",  // VAT number (leave empty to hide)
     // Contact form: paste your Formspree endpoint here, e.g. "https://formspree.io/f/abcdwxyz".
     // While empty, the form opens the visitor's email app instead.
-    formEndpoint: ""
+    formEndpoint: "https://formspree.io/f/xeakpzwq"
   };
 
   var html = document.documentElement;
