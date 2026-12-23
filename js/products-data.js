@@ -70,7 +70,7 @@ window.FP_PRODUCTS = [
     category: "food",
     featured: true,
     image: "images/products/jerrycan-5-10l.jpg",
-    gallery: ["images/products/jerrycan-5-10l-2.jpg"],
+    gallery: [],
     en: {
       name: "5L & 10L Jerrycans",
       short: "Food and pharmaceutical grade HDPE jerrycans with consistent wall thickness and leak-tight sealing.",
@@ -182,7 +182,7 @@ window.FP_PRODUCTS = [
     image: "images/products/ketchup-jerrycan-5kg.jpg",
     gallery: [],
     en: {
-      name: "5 kg Ketchup & Sauce Jerrycan",
+      name: "5 kg Ketchup & Sauces Jerrycan",
       short: "Food-grade HDPE jerrycan for ketchup and sauces in food-service packs.",
       description: "A food-grade 5 kg HDPE jerrycan made for ketchup, sauces and dressings in the food-service (HORECA) segment. Comfortable handle, wide pouring neck and bright custom colours for strong shelf identity.",
       specs: {
@@ -193,12 +193,12 @@ window.FP_PRODUCTS = [
         "Closure": "Screw cap"
       },
       features: ["Food contact compliant", "Wide neck for easy filling and pouring", "Strong handle", "Custom colours"],
-      applications: ["Ketchup and tomato sauces", "Dressings and condiments", "Food-service (HORECA) packs"]
+      applications: ["Ketchup & sauces", "Dressings and condiments", "Food-service (HORECA) packs"]
     },
     ar: {
-      name: "جركن كاتشب وصوص 5 كجم",
-      short: "جركن HDPE بدرجة غذائية للكاتشب والصوصات لقطاع خدمات الطعام.",
-      description: "جركن HDPE بدرجة غذائية سعة 5 كجم مخصص للكاتشب والصوصات في قطاع المطاعم والفنادق. مقبض مريح وفوهة واسعة للصب وألوان مميزة حسب هوية العلامة.",
+      name: "جركن كاتشاب وصوصات 5 كجم",
+      short: "جركن HDPE بدرجة غذائية للكاتشاب والصوصات لقطاع خدمات الطعام.",
+      description: "جركن HDPE بدرجة غذائية سعة 5 كجم مخصص للكاتشاب والصوصات في قطاع المطاعم والفنادق. مقبض مريح وفوهة واسعة للصب وألوان مميزة حسب هوية العلامة.",
       specs: {
         "السعة": "5 كجم",
         "طريقة التصنيع": "النفخ بالبثق",
@@ -207,7 +207,7 @@ window.FP_PRODUCTS = [
         "الغطاء": "غطاء لولبي"
       },
       features: ["مطابق لملامسة الغذاء", "فوهة واسعة للتعبئة والصب", "مقبض قوي", "ألوان حسب الطلب"],
-      applications: ["الكاتشب وصلصة الطماطم", "الصوصات والتتبيلات", "عبوات المطاعم والفنادق"]
+      applications: ["الكاتشاب والصوصات", "التتبيلات والصلصات", "عبوات المطاعم والفنادق"]
     }
   },
 
@@ -219,8 +219,8 @@ window.FP_PRODUCTS = [
     gallery: ["images/products/mayonnaise-jar-2.jpg"],
     en: {
       name: "Wide-Mouth Mayonnaise Jar",
-      short: "Food-grade wide-mouth jar with screw lid for mayonnaise and spreads.",
-      description: "A wide-mouth HDPE jar with a matching screw lid, ideal for mayonnaise, spreads and other viscous foods. The wide opening allows easy filling and scooping, with lids available in several colours.",
+      short: "Food-grade wide-mouth jar with screw lid for mayonnaise, ranch and dressings.",
+      description: "A wide-mouth HDPE jar with a matching screw lid, ideal for mayonnaise, ranch, dressings, spreads and other viscous foods. The wide opening allows easy filling and scooping, with lids available in several colours.",
       specs: {
         "Process": "Extrusion blow molding (jar) + injection molding (lid)",
         "Material": "HDPE jar, PP / HDPE lid (food grade)",
@@ -228,12 +228,12 @@ window.FP_PRODUCTS = [
         "Closure": "Wide screw lid"
       },
       features: ["Wide mouth for easy filling and scooping", "Secure screw lid", "Lid colours to match your brand", "Food contact compliant"],
-      applications: ["Mayonnaise and dressings", "Spreads and pastes", "Food-service packs"]
+      applications: ["Mayonnaise, ranch and dressings", "Spreads and pastes", "Food-service packs"]
     },
     ar: {
       name: "برطمان مايونيز واسع الفوهة",
-      short: "برطمان بدرجة غذائية بفوهة واسعة وغطاء لولبي للمايونيز والمعجونات.",
-      description: "برطمان HDPE بفوهة واسعة وغطاء لولبي مطابق، مثالي للمايونيز والمعجونات والأغذية الكثيفة. الفوهة الواسعة تسهّل التعبئة والاستخدام، مع أغطية متوفرة بعدة ألوان.",
+      short: "برطمان بدرجة غذائية بفوهة واسعة وغطاء لولبي للمايونيز والرانش والصلصات.",
+      description: "برطمان HDPE بفوهة واسعة وغطاء لولبي مطابق، مثالي للمايونيز والرانش والصلصات والمعجونات والأغذية الكثيفة. الفوهة الواسعة تسهّل التعبئة والاستخدام، مع أغطية متوفرة بعدة ألوان.",
       specs: {
         "طريقة التصنيع": "النفخ بالبثق (البرطمان) + الحقن (الغطاء)",
         "الخامة": "برطمان HDPE وغطاء PP / HDPE بدرجة غذائية",
@@ -241,7 +241,7 @@ window.FP_PRODUCTS = [
         "الغطاء": "غطاء لولبي واسع"
       },
       features: ["فوهة واسعة لسهولة التعبئة والاستخدام", "غطاء لولبي محكم", "ألوان أغطية تناسب علامتك", "مطابق لملامسة الغذاء"],
-      applications: ["المايونيز والصوصات", "المعجونات والدهانات الغذائية", "عبوات المطاعم"]
+      applications: ["المايونيز، الرانش، والصلصات", "المعجونات والدهانات الغذائية", "عبوات المطاعم"]
     }
   },
 
