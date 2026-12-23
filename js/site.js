@@ -272,7 +272,8 @@
         if (!status) return;
         status.innerHTML = html;
         status.classList.add("show");
-        status.classList.toggle("error", !ok);
+        status.classList.toggle("error", ok === false);
+        status.classList.toggle("sending", ok === null);
       }
       var waHtml = ' <a href="' + waLink(lines.join("\n")) + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> ' + esc(T.whatsapp) + "</a>";
 
@@ -285,16 +286,26 @@
           inquiry_type: selText("type"), industry: selText("industry"), product: get("product"),
           message: get("message"), language: LANG, page: location.href
         };
-        if (btn) btn.disabled = true;
-        show(esc(T.formSending), true);
-        fetch(COMPANY.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+        if (form.getAttribute("aria-busy") === "true") return; // no double submission
+        form.setAttribute("aria-busy", "true");
+        var btnHtml = btn ? btn.innerHTML : "";
+        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + esc(T.formSending); }
+        show(esc(T.formSending), null);
+        // Give up after 20 s so the visitor is never left waiting without an answer.
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+        fetch(COMPANY.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
           .then(function (res) {
             if (!res.ok) throw new Error("HTTP " + res.status);
             show(esc(T.formSent), true);
             form.reset();
           })
           .catch(function () { show(esc(T.formError) + waHtml, false); })
-          .then(function () { if (btn) btn.disabled = false; });
+          .then(function () {
+            if (timer) clearTimeout(timer);
+            form.removeAttribute("aria-busy");
+            if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
+          });
         return;
       }
 
