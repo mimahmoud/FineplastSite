@@ -21,8 +21,26 @@
     vat: "",  // VAT number (leave empty to hide)
     // Contact form: paste your Formspree endpoint here, e.g. "https://formspree.io/f/abcdwxyz".
     // While empty, the form opens the visitor's email app instead.
-    formEndpoint: "https://formspree.io/f/xeakpzwq"
+    formEndpoint: "https://formspree.io/f/xeakpzwq",
+    // Google Analytics 4 measurement ID. Loaded only on the live site (analyticsHost),
+    // so opening the files locally is not counted as a visit.
+    ga4: "G-X1DN682Q75",
+    analyticsHost: "www.fineplastsa.com"
   };
+
+  /* ---------- Google Analytics 4 (gtag.js) ---------- */
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  var GA_ON = !!COMPANY.ga4 && location.hostname === COMPANY.analyticsHost;
+  if (GA_ON) {
+    var gs = document.createElement("script");
+    gs.async = true;
+    gs.src = "https://www.googletagmanager.com/gtag/js?id=" + COMPANY.ga4;
+    document.head.appendChild(gs);
+    gtag("js", new Date());
+    gtag("config", COMPANY.ga4);
+  }
+  function track(name, params) { if (GA_ON) gtag("event", name, params || {}); }
 
   var html = document.documentElement;
   var LANG = html.lang === "ar" ? "ar" : "en";
@@ -298,6 +316,8 @@
           .then(function (res) {
             if (!res.ok) throw new Error("HTTP " + res.status);
             show(esc(T.formSent), true);
+            // Lead conversion for GA4: no personal data, only the inquiry category.
+            track("generate_lead", { form: "quote", inquiry_type: selText("type") || "", language: LANG });
             form.reset();
           })
           .catch(function () { show(esc(T.formError) + waHtml, false); })
