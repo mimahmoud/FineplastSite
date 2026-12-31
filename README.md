@@ -89,3 +89,7 @@ After adding, renaming or removing a product in `js/products-data.js`, run:
     node tools/build-product-pages.js
 
 This rebuilds all product pages and `sitemap.xml` (Playwright, if installed, also pre-renders the content).
+
+## New Year 2027 greeting screen
+
+`js/greeting.js` (artwork: `images/new-year-2027.svg`) opens on the two home pages once per browser session and stops by itself after 7 January 2027 (Riyadh time). Preview at any time with `?greeting=1`. To remove it, delete the `greeting.js` line from `index.html` and `ar/index.html`.
